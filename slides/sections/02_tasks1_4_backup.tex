@@ -1,1 +1,46 @@
-% Backup slides for 02_tasks1_4 (optional)
+% Backup slides for Tasks 1-4 -- subsample cycle plots (Task 4) and the Task 1 by-week table
+
+\begin{frame}{Backup: Task 4, full sample 1994--2026}
+  \fig[0.6\linewidth]{task4_cycle_plot_1994-2026.png}
+  \begin{itemize}
+    \item Sawtooth still visible in the full sample: even weeks 0.252\% vs odd 0.096\% per 5-day window; $b_0$ = 0.072 ($t$ = 1.92).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Task 4, subsample 1994--2003}
+  \fig[0.6\linewidth]{task4_cycle_plot_1994-2003.png}
+  \begin{itemize}
+    \item Strongest pattern: even weeks 0.323\% vs odd $-0.003$\% per 5-day window; $b_0$ = 0.149 ($t$ = 2.48).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Task 4, subsample 2004--2016}
+  \fig[0.6\linewidth]{task4_cycle_plot_2004-2016.png}
+  \begin{itemize}
+    \item Pattern intact: even weeks 0.210\% vs odd 0.130\%; even-week-only Sharpe 1.43.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Task 4, subsample 2017--2026}
+  \fig[0.6\linewidth]{task4_cycle_plot_2017-2026.png}
+  \begin{itemize}
+    \item No sawtooth after 2016: even weeks 0.187\% vs odd 0.153\%; coefficients $\approx 0$ ($b_0 = -0.090$, $t = -1.28$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Task 1, average 5-day cumulative excess return by cycle week (1994--2016)}
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Cycle week & $-1$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Avg 5-day cum.\ excess return (\%) & 0.250 & 0.163 & $-0.005$ & 0.224 & 0.090 & \alert{0.314} & $-0.024$ & 0.279 \\
+Even week & no & yes & no & yes & no & yes & no & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item \alert{Even-week mean 0.245\% vs odd-week 0.078\%} per 5-day window (paper: even-week dummy 0.120, $t$ = 4.00).
+  \end{itemize}
+  \src{Cieslak, Morse \& Vissing-Jorgensen (2019), Table I col.\ (1).}
+\end{frame}

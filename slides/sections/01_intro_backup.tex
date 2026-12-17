@@ -1,1 +1,33 @@
-% Backup slides for 01_intro (optional)
+% Backup slides for 01_intro
+
+\begin{frame}{Backup: data check, time series of the four series}
+  \fig[0.5\linewidth]{data_check_ts.png}
+  \begin{itemize}
+    \item Mkt$-$RF and RF on 8,241 trading days (1994-01-03 to 2026-09-30, no NAs); DGS2/DGS10 on 8,543 FRED business days, 351 NAs carried forward.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: data check, distributions of the four series}
+  \fig[0.5\linewidth]{data_check_hist.png}
+  \begin{itemize}
+    \item Mkt$-$RF is centered near zero with fat tails: min $-12.00$ (2020-03-16), max $+11.36$ (2008-10-13), skew $-0.21$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: meeting calendars used to build cycle time}
+\begin{center}\footnotesize
+\begin{tabular}{lrl}
+\toprule
+Calendar & Meetings & Period \\
+\midrule
+FOMC scheduled meetings (\texttt{fomc}) & 265 & 1993-12-21 to 2026-12-09 \\
+Discount-rate Board meetings (\texttt{board}) & 560 & 2001-05 to 2026-10 \\
+All Board meeting days (\texttt{board\_all}) & 1,062 & 2001-05 to 2026-12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item Cycle time is built from the \texttt{fomc} calendar: each trading day between two meetings is assigned to the upcoming meeting's cycle.
+  \end{itemize}
+  \src{Data: course file with FOMC and Board meeting dates.}
+\end{frame}

@@ -1,23 +1,73 @@
-% Section: introduction -- question, papers, data check   [OWNER: TODO]
-% Style rules (as in 2B): headline = full-sentence takeaway (start with "Task N:"), one chart or table per slide,
-% paper's number next to ours, lecture/sheet notation, footnotes only for paper sources and $\blacklozenge$ outside-lecture flags.
-% Never use the word "caveats". Figures: put png files in code/ (or a subfolder listed in \graphicspath in main.tex).
+% Section: introduction -- question, papers, data check, FOMC cycle time   [OWNER: intro]
+% Style rules (as in 2B): headline = full-sentence takeaway, one chart or table per slide,
+% paper's number next to ours, lecture/sheet notation ($r_t$, $W_{k,t}$, $E_t$, $O_t$, $B_t$),
+% footnotes only for paper sources and $\blacklozenge$ outside-lecture flags.
+% Figures: code/*.png via \graphicspath in main.tex.
 
-\begin{frame}{TODO: the question as a takeaway, e.g. "Is the equity premium earned only in even weeks of the FOMC cycle?"}
-  % Question + why it matters, 2--3 bullets
-  TODO
+\section{Introduction}
+
+\begin{frame}{Is the equity premium earned only in even weeks between FOMC meetings?}
+  \begin{itemize}
+    \item \textbf{CMVJ (2019):} in 1994--2016 the entire equity premium is earned in the even weeks 0, 2, 4, 6 of the FOMC cycle; odd weeks earn $\approx 0$.
+    \item \textbf{Our work:} replicate their results in Tasks 1--3, extend the sample to 09/2026 (Task 4), then robustness and the role of Board meetings (Tasks 5--10).
+    \item \textbf{Motivation:} if the premium sits in a few predictable windows around Fed meetings, an investor can time exposure instead of staying invested every day.
+  \end{itemize}
+  \src{Cieslak, Morse \& Vissing-Jorgensen (2019), Figure 1 and Table I.}
 \end{frame}
 
-\begin{frame}{TODO: The papers -- one line each: question and main finding}
-  % Table: Paper | Question | Main finding  (CMVJ 2019, Knox & Vissing-Jorgensen 2025)
-  TODO
+\begin{frame}{Two papers ask when in the FOMC cycle stocks earn their premium}
+\begin{center}\scriptsize
+\begin{tabular}{lp{4.6cm}p{5.2cm}}
+\toprule
+Paper & Question & Main finding \\
+\midrule
+CMVJ (2019), \emph{JF} 74(5) & When in the FOMC cycle is the equity premium earned? & Entirely in even weeks 0, 2, 4, 6 (1994--2016); odd weeks $\approx 0$ \\
+\midrule
+KVJ (2025), \emph{ARFE} 17 & Does the pattern hold with newer data? & Ended after 2016: even $-$ odd $= -12$ bp/day in 2017--2021 (Table 5) \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item We replicate the first papers results in Tasks 1--3, then test the second paper's finding on data up to 09/2026.
+  \end{itemize}
+  \src{Full citations: Cieslak, Morse \& Vissing-Jorgensen (2019), \emph{Journal of Finance} 74(5), 2201--2248; Knox \& Vissing-Jorgensen (2025), \emph{Annual Review of Financial Economics} 17, 267--294.}
 \end{frame}
 
-\begin{frame}{Data check: TODO takeaway headline}
-  % Sample, frequency, N, missing values and their treatment, mean/vol/min/max/skew (sheet, Data check)
-  TODO
+\begin{frame}{Data check: 8,241 stock and 8,192 yield days span 1994--09/2026}
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Variable & $n$ & Mean & SD & Min & Max & Skew \\
+\midrule
+Mkt$-$RF (\%) & 8,241 & 0.0385 & 1.176 & $-12.00$ & $+11.36$ & $-0.21$ \\
+RF (\%) & 8,241 & 0.0097 & 0.0089 & 0 & 0.03 & 0.14 \\
+DGS2 (\%) & 8,192 & 2.94 & 2.10 & 0.09 & 7.74 & 0.21 \\
+DGS10 (\%) & 8,192 & 3.88 & 1.65 & 0.52 & 8.05 & 0.20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item FRED yields: 8,543 business days, \alert{351 NAs} on identical dates = Treasury holidays when stocks trade; carried forward onto the 8,241-day trading calendar.
+    \item Calendars: \alert{265} scheduled FOMC meetings (1993-12-21--2026-12-09), 560 discount-rate and 1,062 all Board days (2001-05--2026-12).
+    \item Extreme Mkt$-$RF days are crisis days ($+11.36$ on 2008-10-13, $-12.00$ on 2020-03-16); RF switches source 2024-06 (Ibbotson $\rightarrow$ ICE BofA 1-month T-bill, per Ken French).
+  \end{itemize}
+  \src{Data: Ken French data library (Fama/French 3 Factors daily via the frenchdata R package); FRED DGS2, DGS10.}
 \end{frame}
 
-\begin{frame}{TODO: FOMC cycle time in one picture (days -6 to 33, even weeks 0, 2, 4, 6)}
-  TODO
+\begin{frame}{FOMC cycle time: day 0 is the announcement and even weeks 0, 2, 4, 6 are 5-day blocks}
+\begin{center}\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule
+Cycle week $k$ & $-1$ & {\color{wured}\textbf{0}} & $1$ & {\color{wured}\textbf{2}} & $3$ & {\color{wured}\textbf{4}} & $5$ & {\color{wured}\textbf{6}} \\
+\midrule
+Days in week $k$ & $-6$--$-2$ & $-1$--$3$ & $4$--$8$ & $9$--$13$ & $14$--$18$ & $19$--$23$ & $24$--$28$ & $29$--$33$ \\
+& & $\uparrow$ & & & & & & \\
+Even week? & odd & {\color{wured}even} & odd & {\color{wured}even} & odd & {\color{wured}even} & odd & {\color{wured}even} \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item Day 0 (arrow, inside week 0) is the FOMC announcement day; week $k$ = days $5k-1$ to $5k+3$, a block of five trading days.
+    \item Days after day 33 are dropped from the cycle; market holidays inside a week enter with $r_t = 0$.
+  \end{itemize}
 \end{frame}
