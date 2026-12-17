@@ -1,0 +1,197 @@
+% Assignment 3B, Tasks 5--7 (Martin): extreme days, Treasury yields, timing of Board meetings
+% Tables are filled from code/out_5_7/tables/*.csv; figures come from code/out_5_7/figures/.
+% Build: cd slides && latexmk -pdf tasks5_7.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{metropolis}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\input{preamble.tex}
+\graphicspath{{../code/out_5_7/figures/}{../code/}}
+\newcommand{\fig}[2][0.92\linewidth]{\begin{center}\includegraphics[width=#1]{#2}\end{center}}
+
+\title{The FOMC Cycle: Robustness and the Role of Board Meetings}
+\subtitle{Assignment 3B, Tasks 5--7: extreme days, Treasury yields, timing of Board meetings}
+\author{Martin Capka}
+\institute{Portfolio Management -- Applications, WU Vienna, Winter term 2026/27}
+\date{December 2026 \par\vspace{4mm}{\scriptsize\textbf{AI tools used.} Claude (Anthropic) assisted with coding, verification and presentation materials.}}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Three robustness checks on the even-week premium}
+  \begin{itemize}
+    \item \textbf{Task 5:} is the premium just a handful of crash and rescue days?
+    \item \textbf{Task 6:} do Treasury yields also move in even weeks (monetary policy news)?
+    \item \textbf{Task 7:} do the Board's discount rate meetings still fall on a biweekly grid in FOMC cycle time?
+  \end{itemize}
+  \vspace{3mm}
+  Regression throughout (task 2): $r_t = a + b_0 W_{0,t} + b_{246}\,(W_{2,t}+W_{4,t}+W_{6,t}) + \varepsilon_t$, $r_t$ in \% per day, HC1 $t$-statistics.
+\end{frame}
+
+\begin{frame}{Task 5: Dropping the 10 most extreme even-week days does not remove the premium}
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{2}{c}{$b_0$ (week 0)} & \multicolumn{2}{c}{$b_{246}$ (weeks 2, 4, 6)} & \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Sample & All days & w/o top 10 & All days & w/o top 10 & Top 10 / all even \\
+\midrule
+1994-2016 & 0.141 (3.17) & 0.131 (3.11) & 0.109 (3.24) & 0.121 (3.82) & -4.3\% \\
+1994-2026 & 0.072 (1.92) & 0.065 (1.79) & 0.075 (2.70) & 0.078 (2.94) & 0.7\% \\
+1994-2003 & 0.149 (2.48) & 0.149 (2.48) & 0.119 (2.35) & 0.112 (2.39) & 5.6\% \\
+2004-2016 & 0.135 (2.12) & 0.107 (1.86) & 0.102 (2.26) & 0.114 (2.80) & 1.3\% \\
+2017-2026 & -0.090 (-1.28) & -0.065 (-1.00) & -0.006 (-0.13) & 0.005 (0.10) & -46.0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{Top 10 = the ten even-week days with the largest $|r_t|$ in each sample. Last column: their summed return as \% of the summed even-week return. Coefficient ($t$).}
+  \begin{itemize}
+    \item 1994--2016: $b_{246}$ even \alert{rises} (0.109 $\rightarrow$ 0.121, $t$ = 3.8): the extremes are both signs and net out.
+    \item 2017--09/2026: no premium with or without them.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The extreme days are crisis days, 7 of 10 from the 2008 crisis}
+\begin{center}\scriptsize
+\begin{tabular}{lrrl}
+\toprule
+Date & $r_t$ (\%) & Week & Event \\
+\midrule
+2008-10-13 & +11.4 & 4 & G7/EU bank recapitalisation \\
+2008-10-28 & +9.8 & 0 & Rally before FOMC cut \\
+2008-12-01 & -9.0 & 4 & NBER recession call \\
+2008-10-15 & -8.8 & 4 & GFC selloff \\
+2008-09-29 & -8.3 & 2 & House rejects TARP \\
+2011-08-08 & -7.0 & 0 & US downgrade by S\&P \\
+2009-03-23 & +6.9 & 0 & Geithner toxic-asset plan (PPIP) \\
+2008-11-13 & +6.8 & 2 & GFC rebound \\
+1998-08-31 & -6.7 & 2 & Russia default / LTCM \\
+1997-10-27 & -6.6 & 4 & Asian crisis (mini-crash) \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{1994--2016. 7 of 10 days fall in 09/2008--03/2009. Lists for every subsample: code/out\_5\_7/tables/tab5\_extreme\_days\_list.csv.}
+\end{frame}
+
+\begin{frame}{Task 6: Yields fall in even weeks, but only outside stress weeks}
+\begin{center}\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+& & \multicolumn{3}{c}{Even-week dummy $E_t$, daily change in bp} \\ \cmidrule(lr){3-5}
+Sample & Yield & All days & Not quintile 1 & Quintile 1 \\
+\midrule
+1994-2016 & 2-year & -0.089 (-0.62) & -0.251 (-1.64) & 0.558 (1.55) \\
+1994-2016 & 10-year & -0.256 (-1.68) & -0.435 (-2.62) & 0.460 (1.23) \\
+\midrule
+2009-2016 & 2-year & -0.263 (-1.87) & -0.355 (-2.25) & 0.105 (0.34) \\
+2009-2016 & 10-year & -0.455 (-1.82) & -0.541 (-1.98) & -0.116 (-0.19) \\
+\midrule
+2017-2026 & 2-year & -0.233 (-1.09) & -0.191 (-0.84) & -0.441 (-0.80) \\
+2017-2026 & 10-year & -0.246 (-1.18) & -0.087 (-0.39) & -0.822 (-1.51) \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{Quintile 1 = days whose past-week excess return ($t-5$ to $t-1$) is in the lowest 20\%, as in the paper (Table V, IA.II). FRED DGS2/DGS10; bond holidays = zero change. Week-0/week-2,4,6 split and clustered $t$: backup.}
+  \begin{itemize}
+    \item 1994--2016: 10-year yield $-0.43$ bp per even-week day outside stress weeks ($t$ = $-2.6$). Over all days: $-23$ bp a year in even weeks vs.\ $+8$ bp in odd weeks.
+    \item 2017--09/2026: no even-week effect in yields either.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 7: Board meetings are weekly, discount rate meetings about every two weeks}
+  \fig[0.80\linewidth]{task7_board_per_year.png}
+  \src{Discount rate meetings: 31.5 per year (05/2001--2003), 21.5 (2004--2016), 19.8 (2017--09/2026). Median gap 14 days. All Board meetings held: about 40 per year, median gap 7 days. Paper (fn.\ 15): about 40 early, falling to about 20.}
+\end{frame}
+
+\begin{frame}{Until 2016 the discount rate grid fed even weeks; after 2016 it no longer does}
+  \fig[0.80\linewidth]{task7_board_days.png}
+\end{frame}
+
+\begin{frame}{The pre-FOMC Monday meeting moved to the FOMC day itself}
+\begin{center}\footnotesize
+\begin{tabular}{llrrrrrr}
+\toprule
+Meetings & Sample & Per year & Day $-2$/$-1$ & Day 0 & Gap 13--15 d & $B_t$=1 $\mid$ even & $B_t$=1 $\mid$ odd \\
+\midrule
+discount rate & 2001/05-2003 & 31.5 & 25.0\% & 8.3\% & 49.4\% & 75.1\% & 40.7\% \\
+discount rate & 2004-2016 & 21.5 & 35.4\% & 9.6\% & 47.0\% & 58.2\% & 20.9\% \\
+discount rate & 2017-2026/09 & 19.8 & 0.5\% & 39.9\% & 7.8\% & 32.3\% & 42.7\% \\
+\midrule
+all held & 2001/05-2003 & 42.8 & 19.3\% & 7.9\% & 26.5\% & 79.9\% & 51.6\% \\
+all held & 2004-2016 & 41.1 & 25.8\% & 10.7\% & 18.2\% & 66.9\% & 44.8\% \\
+all held & 2017-2026/09 & 38.9 & 20.8\% & 20.3\% & 5.6\% & 50.2\% & 54.4\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{$B_t = 1$ if a meeting took place on days $t-5$ to $t-1$. Day columns: share of meetings on that cycle day. Two Sunday meetings (16.3.2008, 15.3.2020) moved to Monday.}
+  \begin{itemize}
+    \item 2004--2016: 58\% of even-week days follow a discount rate meeting, only 21\% of odd-week days.
+    \item Since 2017: \alert{32\% vs.\ 43\%}, the grid now points at odd weeks.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What tasks 5--7 say}
+  \begin{itemize}
+    \item \textbf{Not outliers:} in 1994--2016 the even-week premium survives without its 10 most extreme days (Task 5).
+    \item \textbf{Policy news:} in the same sample, long yields fall in even weeks outside stress weeks, consistent with accommodative Fed news (Task 6).
+    \item \textbf{Timing changed:} since 2017 the discount rate meeting sits on the FOMC day and the biweekly grid no longer lines up with even weeks (Task 7).
+    \item Both the stock and the yield pattern disappear after 2016, at the same time the meeting calendar changed. This is the input for Tasks 8--9.
+  \end{itemize}
+\end{frame}
+
+\appendix
+\section{Backup}
+
+\begin{frame}{Backup: Task 5 with symmetric trimming (also drop the 10 most extreme odd-week days)}
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{w/o 10 even + 10 odd} & \multicolumn{3}{c}{Even minus odd (one dummy $E_t$)} & \\ \cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Sample & $b_0$ & $b_{246}$ & All & w/o even top 10 & w/o both & \# positive \\
+\midrule
+1994-2016 & 0.123 (2.96) & 0.113 (3.65) & 0.120 & 0.124 & 0.117 & 4 \\
+1994-2026 & 0.062 (1.72) & 0.075 (2.88) & 0.074 & 0.074 & 0.070 & 5 \\
+1994-2003 & 0.154 (2.60) & 0.118 (2.56) & 0.129 & 0.124 & 0.130 & 6 \\
+2004-2016 & 0.094 (1.66) & 0.101 (2.57) & 0.113 & 0.112 & 0.099 & 5 \\
+2017-2026 & -0.058 (-0.93) & 0.012 (0.28) & -0.034 & -0.018 & -0.011 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{\# positive: how many of the 10 dropped even-week days had $r_t > 0$.}
+\end{frame}
+
+\begin{frame}{Backup: Task 6, full regression with week-0 and week-2,4,6 dummies}
+\begin{center}\scriptsize
+\begin{tabular}{llrrrrrr}
+\toprule
+Sample &  & $b_0$ ($t$) & $t_{cl}$ & $b_{246}$ ($t$) & $t_{cl}$ & Even bp/yr & Odd bp/yr \\
+\midrule
+1994-2016 & 2y & 0.002 (0.01) & 0.01 & -0.133 (-0.84) & -0.84 & -11.6 & -1.3 \\
+1994-2016 & 10y & -0.362 (-1.56) & -1.61 & -0.203 (-1.20) & -1.25 & -22.7 & 8.4 \\
+1994-2026 & 2y & -0.137 (-0.75) & -0.82 & -0.128 (-0.99) & -1.00 & -7.4 & 9.2 \\
+1994-2026 & 10y & -0.367 (-1.91) & -2.00 & -0.196 (-1.44) & -1.51 & -16.6 & 14.9 \\
+1994-2003 & 2y & 0.208 (0.61) & 0.59 & -0.051 (-0.18) & -0.18 & -8.8 & -15.0 \\
+1994-2003 & 10y & -0.167 (-0.49) & -0.48 & -0.202 (-0.75) & -0.75 & -19.3 & 3.4 \\
+2004-2016 & 2y & -0.157 (-0.59) & -0.75 & -0.198 (-1.08) & -1.16 & -13.8 & 9.1 \\
+2004-2016 & 10y & -0.512 (-1.63) & -1.76 & -0.205 (-0.95) & -1.03 & -25.4 & 12.2 \\
+2017-2026 & 2y & -0.466 (-1.33) & -1.43 & -0.119 (-0.52) & -0.56 & 2.5 & 34.0 \\
+2017-2026 & 10y & -0.381 (-1.12) & -1.21 & -0.181 (-0.80) & -0.86 & -2.3 & 30.4 \\
+2009-2016 & 2y & -0.345 (-1.64) & -1.87 & -0.223 (-1.46) & -1.70 & -14.0 & 19.3 \\
+2009-2016 & 10y & -0.796 (-1.94) & -2.13 & -0.290 (-1.08) & -1.22 & -27.4 & 29.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{Daily change in bp. $t_{cl}$: clustered by five-day period (as in Task 4).}
+\end{frame}
+
+\begin{frame}{Backup: average five-day yield change over the FOMC cycle}
+  \fig{task6_yields_cycle.png}
+\end{frame}
+
+\begin{frame}{Backup: Board meetings by week in FOMC cycle time}
+  \fig{task7_board_weeks.png}
+  \src{Shares of meetings by week. Even-week share of all Board meetings: 50\% (2004--2016) vs.\ 69\% (2017--09/2026), driven by meetings on the FOMC day (week 0).}
+\end{frame}
+
+\end{document}

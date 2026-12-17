@@ -11,7 +11,8 @@ code/
   task4_*.png       Task 1–4 plots (written by the script)
   out_5_7/          Task 5–7 tables (csv) and figures (png)
 slides/
-  main.tex          beamer presentation (metropolis theme)
+  main.tex          group presentation skeleton (beamer, metropolis)
+  tasks5_7.tex      Tasks 5–7 deck (Martin): 9 talk slides + 4 backup
   preamble.tex      colours and small helpers
 ```
 
@@ -30,6 +31,7 @@ Packages: `xts`, `sandwich`, `lmtest`. Plots and tables are written next to the 
 ```
 cd slides
 latexmk -pdf main.tex
+latexmk -pdf tasks5_7.tex
 ```
 
 Needs a LaTeX distribution with the `metropolis` beamer theme (TeX Live, MiKTeX or Overleaf). Figures are loaded from `../code/` via `\graphicspath`. The compiled PDF is not committed.
