@@ -4,6 +4,62 @@
 library(xts)
 load("data.RData")
 
+## ---- section 1: Data analysis ---------------------------------------
+# Data check requested by the sheet: sample period, frequency, number of
+# observations, missing values and their treatment, summary statistics
+# (mean, volatility, min, max, skewness), time series plot, histogram.
+# Plots are written next to the script so the slides can pick them up.
+
+skew <- function(x) mean((x - mean(x))^3) / sd(x)^3
+
+describe <- function(x, name) {
+  x <- x[!is.na(x)]
+  data.frame(variable = name, n = length(x), mean = mean(x), sd = sd(x),
+             min = min(x), max = max(x), skew = skew(x))
+}
+
+cat("== Fama/French daily factors (ff_daily) ==\n")
+cat("period:", format(min(ff_daily$date)), "to", format(max(ff_daily$date)),
+    "| obs:", nrow(ff_daily), "| frequency: daily trading days | NAs:", sum(is.na(ff_daily)), "\n")
+print(rbind(describe(ff_daily$Mkt_RF, "Mkt-RF (%)"), describe(ff_daily$RF, "RF (%)")), digits = 4, row.names = FALSE)
+cat("most extreme Mkt-RF days:\n")
+o <- order(abs(ff_daily$Mkt_RF), decreasing = TRUE)[1:5]
+print(data.frame(date = ff_daily$date[o], Mkt_RF = ff_daily$Mkt_RF[o]), row.names = FALSE)
+
+cat("\n== FRED DGS2 / DGS10 (fred) ==\n")
+cat("period:", format(min(index(fred))), "to", format(max(index(fred))),
+    "| obs:", nrow(fred), "| frequency: every business day\n")
+cat("NAs:", sum(is.na(fred$DGS2)), "of", nrow(fred), "(DGS2 and DGS10 have identical NA dates)\n")
+cat("treatment: last observation carried forward onto the stock-trading calendar\n")
+print(rbind(describe(fred$DGS2, "DGS2 (%)"), describe(fred$DGS10, "DGS10 (%)")), digits = 4, row.names = FALSE)
+cat("NA dates are Treasury-market holidays (MLK Day etc.) when stocks still trade;\n")
+cat("first NA dates:", paste(format(index(fred)[which(is.na(fred$DGS2))][1:5])), "\n")
+
+cat("\n== meeting calendars ==\n")
+cat("fomc:", nrow(fomc), "scheduled meetings,", format(min(fomc$meetingdate)), "to", format(max(fomc$meetingdate)), "\n")
+cat("board:", nrow(board), "discount-rate meetings,", format(min(board$date)), "to", format(max(board$date)), "\n")
+cat("board_all:", nrow(board_all), "all Board meeting days,", format(min(board_all$date)), "to", format(max(board_all$date)), "\n")
+
+cat("\nunusual: Mkt-RF outliers are the usual crisis days (2008-10, 2020-03); the RF series\n")
+cat("switches source in 2024-06 (Ibbotson -> ICE BofA 1-month T-bill index, per Ken French).\n")
+
+# time series plot and histogram (2x2: Mkt-RF, RF, DGS2, DGS10)
+png("data_check_ts.png", width = 1000, height = 750)
+par(mfrow = c(2, 2))
+plot(ff_daily$date, ff_daily$Mkt_RF, type = "l", main = "Mkt-RF (%)", xlab = "", ylab = "")
+plot(ff_daily$date, ff_daily$RF, type = "l", main = "RF (%)", xlab = "", ylab = "")
+plot(index(fred), fred$DGS2, type = "l", main = "DGS2 (%)", xlab = "", ylab = "")
+plot(index(fred), fred$DGS10, type = "l", main = "DGS10 (%)", xlab = "", ylab = "")
+dev.off()
+png("data_check_hist.png", width = 1000, height = 750)
+par(mfrow = c(2, 2))
+hist(ff_daily$Mkt_RF, breaks = 100, main = "Mkt-RF (%)")
+hist(ff_daily$RF, breaks = 60, main = "RF (%)")
+hist(na.omit(fred$DGS2), breaks = 60, main = "DGS2 (%)")
+hist(na.omit(fred$DGS10), breaks = 60, main = "DGS10 (%)")
+dev.off()
+cat("\nwrote data_check_ts.png and data_check_hist.png\n")
+
 ## ---- section 2: FOMC cycle time ---------------------------------------
 cal_end  <- max(ff_daily$date)
 meet     <- sort(unique(fomc$meetingdate))
