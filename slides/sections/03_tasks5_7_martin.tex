@@ -1,0 +1,174 @@
+% Section: Tasks 5-7 (Martin Capka) -- robustness and the role of Board meetings
+% Style rules (as in 2B): headline = full-sentence takeaway, one chart or table per slide,
+% paper's number next to ours, footnotes only for paper sources and $\blacklozenge$ outside-lecture flags.
+% Tables are generated from code/out_5_7/tables/*.csv, figures from code/out_5_7/figures/.
+
+\section{Robustness and the role of Board meetings}
+
+\begin{frame}{Robustness: is the even-week premium real, and what drives its timing?}
+  \begin{itemize}
+    \item \textbf{Task 5, extreme days:} is the premium just a handful of crash and rescue days?
+    \item \textbf{Task 6, Treasury yields:} do yields also move in even weeks, as monetary policy news would imply?
+    \item \textbf{Task 7, Board meetings:} do the discount rate meetings still fall on a biweekly grid in FOMC cycle time?
+  \end{itemize}
+  \vspace{3mm}
+  Same regression as Task 2: $r_t = a + b_0 W_{0,t} + b_{246}\,(W_{2,t}+W_{4,t}+W_{6,t}) + \varepsilon_t$, $r_t$ in \% per day, $t$-statistics robust to heteroskedasticity.
+\end{frame}
+
+\begin{frame}{Task 5: Without the 10 most extreme even-week days the premium stays}
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{2}{c}{$b_0$ (week 0), coef.\ ($t$)} & \multicolumn{2}{c}{$b_{246}$ (weeks 2, 4, 6), coef.\ ($t$)} & \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Sample & All days & w/o top 10 & All days & w/o top 10 & Top 10 share \\
+\midrule
+1994-2016 & 0.141 (3.17) & 0.131 (3.11) & 0.109 (3.24) & 0.121 (3.82) & -4.3\% \\
+1994-2026 & 0.072 (1.92) & 0.065 (1.79) & 0.075 (2.70) & 0.078 (2.94) & 0.7\% \\
+1994-2003 & 0.149 (2.48) & 0.149 (2.48) & 0.119 (2.35) & 0.112 (2.39) & 5.6\% \\
+2004-2016 & 0.135 (2.12) & 0.107 (1.86) & 0.102 (2.26) & 0.114 (2.80) & 1.3\% \\
+2017-2026 & -0.090 (-1.28) & -0.065 (-1.00) & -0.006 (-0.13) & 0.005 (0.10) & -46.0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item \textbf{1994--2016:} $b_{246}$ even \alert{rises}, 0.109 $\rightarrow$ 0.121 ($t$ = 3.8). The extreme days have both signs and net out: together they are $-4\%$ of the even-week return.
+    \item \textbf{2017--09/2026:} no premium with or without them.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 5: The extreme days are crisis days, 7 of 10 from the 2008 crisis}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+\begin{center}\scriptsize
+\begin{tabular}{lrrl}
+\toprule
+Date & $r_t$ (\%) & Week & Event \\
+\midrule
+2008-10-13 & +11.4 & 4 & G7/EU bank recapitalisation \\
+2008-10-28 & +9.8 & 0 & Rally before FOMC cut \\
+2008-12-01 & -9.0 & 4 & NBER recession call \\
+2008-10-15 & -8.8 & 4 & GFC selloff \\
+2008-09-29 & -8.3 & 2 & House rejects TARP \\
+2011-08-08 & -7.0 & 0 & US downgrade by S\&P \\
+2009-03-23 & +6.9 & 0 & Geithner toxic-asset plan (PPIP) \\
+2008-11-13 & +6.8 & 2 & GFC rebound \\
+1998-08-31 & -6.7 & 2 & Russia default / LTCM \\
+1997-10-27 & -6.6 & 4 & Asian crisis (mini-crash) \\
+\bottomrule
+\end{tabular}
+\end{center}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item 7 of 10 days fall in 09/2008--03/2009.
+        \item 4 up, 6 down: rescue rallies and selloffs.
+        \item None is an FOMC announcement day (day 0).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{$\blacklozenge$ Outside lecture: event labels are our own attribution from news coverage.}
+\end{frame}
+
+\begin{frame}{Task 6: Yields fall in even weeks, but only outside stress weeks}
+\begin{center}\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+& & \multicolumn{3}{c}{Even-week dummy $E_t$, daily change in bp} \\ \cmidrule(lr){3-5}
+Sample & Yield & All days & Not quintile 1 & Quintile 1 \\
+\midrule
+1994-2016 & 2-year & -0.089 (-0.62) & -0.251 (-1.64) & 0.558 (1.55) \\
+1994-2016 & 10-year & -0.256 (-1.68) & -0.435 (-2.62) & 0.460 (1.23) \\
+\midrule
+2009-2016 & 2-year & -0.263 (-1.87) & -0.355 (-2.25) & 0.105 (0.34) \\
+2009-2016 & 10-year & -0.455 (-1.82) & -0.541 (-1.98) & -0.116 (-0.19) \\
+\midrule
+2017-2026 & 2-year & -0.233 (-1.09) & -0.191 (-0.84) & -0.441 (-0.80) \\
+2017-2026 & 10-year & -0.246 (-1.18) & -0.087 (-0.39) & -0.822 (-1.51) \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item \textbf{1994--2016:} the 10-year yield falls 0.43 bp per even-week day outside stress weeks ($t$ = $-2.6$), as in the paper. That adds up to $-23$ bp a year in even weeks vs.\ $+8$ bp in odd weeks.
+    \item \textbf{2017--09/2026:} no even-week effect in yields either.
+  \end{itemize}
+  \src{Quintile 1: past-week excess return in the lowest 20\%. Paper: Internet Appendix Table IA.II.}
+\end{frame}
+
+\begin{frame}{Task 7: Board meetings are weekly, discount rate meetings biweekly}
+  \begin{columns}[T]
+    \begin{column}{0.60\textwidth}
+      \fig[\linewidth]{task7_board_per_year.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item \textbf{Discount rate meetings:} 31.5 a year (05/2001--2003), 21.5 (2004--2016), 19.8 (since 2017). Median gap: \alert{14 days}.
+        \item \textbf{All Board meetings:} about 40 a year, median gap 7 days.
+        \item Paper: about 40 early on, falling to about 20.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{Paper: Cieslak, Morse \& Vissing-Jorgensen (2019), footnote 15.}
+\end{frame}
+
+\begin{frame}{Task 7: Since 2017 the biweekly grid no longer leads into even weeks}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \fig[\linewidth]{task7_board_days.png}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{itemize}
+        \item \textbf{Until 2016:} meetings cluster on days $-2$/$-1$ (the pre-FOMC Monday) and then every two weeks, so they lead into even weeks.
+        \item \textbf{Since 2017:} the meeting sits on day 0 itself, and the two-week grid now leads into odd weeks.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Task 7: The pre-FOMC Monday meeting moved to the FOMC day itself}
+\begin{center}\footnotesize
+\begin{tabular}{llrrrrrr}
+\toprule
+Meetings & Sample & Per year & Day $-2$/$-1$ & Day 0 & Gap 13--15 d & $B_t$=1 $\mid$ even & $B_t$=1 $\mid$ odd \\
+\midrule
+discount rate & 2001/05-2003 & 31.5 & 25.0\% & 8.3\% & 49.4\% & 75.1\% & 40.7\% \\
+discount rate & 2004-2016 & 21.5 & 35.4\% & 9.6\% & 47.0\% & 58.2\% & 20.9\% \\
+discount rate & 2017-2026/09 & 19.8 & 0.5\% & 39.9\% & 7.8\% & 32.3\% & 42.7\% \\
+\midrule
+all held & 2001/05-2003 & 42.8 & 19.3\% & 7.9\% & 26.5\% & 79.9\% & 51.6\% \\
+all held & 2004-2016 & 41.1 & 25.8\% & 10.7\% & 18.2\% & 66.9\% & 44.8\% \\
+all held & 2017-2026/09 & 38.9 & 20.8\% & 20.3\% & 5.6\% & 50.2\% & 54.4\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \begin{itemize}
+    \item \textbf{2004--2016:} 58\% of even-week days follow a discount rate meeting, only 21\% of odd-week days.
+    \item \textbf{Since 2017:} \alert{32\% vs.\ 43\%}. The grid now points at odd weeks.
+  \end{itemize}
+  \src{$B_t = 1$ if a meeting took place on days $t-5$ to $t-1$ (sheet, Task 8).}
+\end{frame}
+
+\begin{frame}{Our robustness results agree with the papers until 2016}
+\begin{center}\footnotesize
+\begin{tabular}{llll}
+\toprule
+ & Paper & Ours & Source \\
+\midrule
+Even minus odd, 1994--2016 (bp per day) & 12 & 12.0 & CMVJ Table I \\
+Even minus odd, after 2016 (bp per day) & $-12$ (2017--21) & -3.4 (2017--09/26) & KVJ Table 5 \\
+Premium survives without extreme days & -- & yes, $b_{246}$ = 0.121 & Task 5 \\
+Even-week yields lower outside quintile 1 & yes, 2y and 10y & 10y yes ($t$ = -2.6), 2y weaker ($t$ = -1.6) & CMVJ IA.II \\
+Board meetings per year & about 40 $\rightarrow$ 20 & 31.5 $\rightarrow$ 19.8 (discount rate) & CMVJ fn.\ 15 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{Paper numbers: Cieslak, Morse \& Vissing-Jorgensen (2019), Table I and footnote 15; Knox \& Vissing-Jorgensen (2025), Table 5.}
+\end{frame}
+
+\begin{frame}{The premium is real until 2016, then the Fed calendar changed}
+  \begin{enumerate}
+    \item \textbf{Not outliers:} in 1994--2016 the even-week premium survives without its 10 most extreme days.
+    \item \textbf{Policy news:} in the same sample, long yields fall in even weeks outside stress weeks, consistent with accommodative Fed news.
+    \item \textbf{Timing changed:} since 2017 the discount rate meeting sits on the FOMC day, and the biweekly grid no longer lines up with even weeks.
+    \item Stocks and yields lose the pattern after 2016, at the same time as the meeting calendar changed. Tasks 8--9 test whether that is the link.
+  \end{enumerate}
+\end{frame}

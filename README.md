@@ -12,11 +12,13 @@ code/
   out_5_7/          Task 5–7 tables (csv) and figures (png)
 slides/
   main.tex          the whole group presentation (beamer, metropolis)
-  sections/         one file per member, in talk order:
-    01_martin.tex   robustness: extreme days, yields, Board meetings (+ _backup)
-    02_member2.tex  placeholder (+ _backup)
-    03_member3.tex  placeholder (+ _backup)
   preamble.tex      colours and small helpers
+  sections/         one file per part, in talk order (+ _backup.tex each):
+    01_intro.tex            question, papers, data check
+    02_tasks1_4.tex         replication and extension
+    03_tasks5_7_martin.tex  robustness and Board meetings (done)
+    04_tasks8_10.tex        returns after Board meetings, interpretation
+    05_conclusion.tex       paper vs. ours, Task 10, limits, takeaways, references
 ```
 
 ## Run the code
@@ -40,4 +42,12 @@ Needs a LaTeX distribution with the `metropolis` beamer theme (TeX Live, MiKTeX 
 
 ## Workflow
 
-Pull before you start, commit small, push often. Each member edits only their own file in `slides/sections/` (rename the placeholder to your name and update the `\input` line in `main.tex`). That way nobody overwrites anyone else's slides.
+Pull before you start, commit small, push often. Each member edits only their own file in `slides/sections/`, so nobody overwrites anyone else's slides.
+
+## Slide rules (same as 2B)
+
+- Headline = full-sentence takeaway, starting with "Task N:". Body = one chart or table.
+- Show the paper's number next to ours.
+- Use the notation of the lecture and the assignment sheet ($r_t$, $W_{k,t}$, $E_t$, $O_t$, $B_t$).
+- Footnotes only for paper sources and short ◆ outside-lecture flags. Everything else goes in the talk or the backup.
+- Never use the word "caveats". The slide is called "Limits of our analysis".

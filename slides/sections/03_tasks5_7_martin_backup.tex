@@ -1,6 +1,6 @@
-% Backup slides for Martin's section
+% Backup slides for Tasks 5-7 (Martin Capka)
 
-\begin{frame}{Backup: extreme days with symmetric trimming (also drop the 10 most extreme odd-week days)}
+\begin{frame}{Backup: Task 5 with symmetric trimming (also drop the 10 most extreme odd-week days)}
 \begin{center}\footnotesize
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -18,7 +18,7 @@ Sample & $b_0$ & $b_{246}$ & All & w/o even top 10 & w/o both & \# positive \\
   \src{\# positive: how many of the 10 dropped even-week days had $r_t > 0$.}
 \end{frame}
 
-\begin{frame}{Backup: yields, full regression with week-0 and week-2,4,6 dummies}
+\begin{frame}{Backup: Task 6, full regression with week-0 and week-2,4,6 dummies}
 \begin{center}\scriptsize
 \begin{tabular}{llrrrrrr}
 \toprule
@@ -42,11 +42,13 @@ Sample &  & $b_0$ ($t$) & $t_{cl}$ & $b_{246}$ ($t$) & $t_{cl}$ & Even bp/yr & O
   \src{Daily change in bp. $t_{cl}$: clustered by five-day period (as in Task 4).}
 \end{frame}
 
-\begin{frame}{Backup: average five-day yield change over the FOMC cycle}
+\begin{frame}{Backup: Task 6, average five-day yield change over the FOMC cycle}
   \fig{task6_yields_cycle.png}
 \end{frame}
 
-\begin{frame}{Backup: Board meetings by week in FOMC cycle time}
-  \fig{task7_board_weeks.png}
-  \src{Shares of meetings by week. Even-week share of all Board meetings: 50\% (2004--2016) vs.\ 69\% (2017--09/2026), driven by meetings on the FOMC day (week 0).}
+\begin{frame}{Backup: Task 7, Board meetings by week in FOMC cycle time}
+  \fig[0.85\linewidth]{task7_board_weeks.png}
+  \begin{itemize}
+    \item Even-week share of all Board meetings: 50\% (2004--2016) vs.\ 69\% (since 2017), driven by meetings on day 0.
+  \end{itemize}
 \end{frame}

@@ -1,6 +1,7 @@
 % 3B group presentation: Stock returns over the FOMC cycle
-% Each member edits only their own file in sections/ (avoids merge conflicts).
-% Order: Martin first, then the other members. Build: cd slides && latexmk -pdf main.tex
+% Each section lives in its own file in sections/. Edit only your own file (avoids merge conflicts).
+% Talk order follows the assignment: intro -> Tasks 1-4 -> Tasks 5-7 -> Tasks 8-9 -> conclusion (Task 10).
+% Build: cd slides && latexmk -pdf main.tex
 \documentclass[aspectratio=169,10pt]{beamer}
 \usetheme{metropolis}
 \usepackage[utf8]{inputenc}
@@ -11,29 +12,26 @@
 \newcommand{\fig}[2][0.92\linewidth]{\begin{center}\includegraphics[width=#1]{#2}\end{center}}
 
 \title{Stock Returns over the FOMC Cycle}
-\subtitle{Assignment 3B -- Cieslak, Morse \& Vissing-Jorgensen (2019, \emph{Journal of Finance})}
+\subtitle{Is the equity premium earned only in even weeks between Fed meetings?}
 \author{Martin Capka, [Member 2], [Member 3]}
 \institute{Portfolio Management -- Applications, WU Vienna, Winter term 2026/27}
-\date{December 2026 \par\vspace{4mm}{\scriptsize\textbf{AI tools used.} Claude (Anthropic) assisted with coding, verification and presentation materials.}}
+\date{TODO presentation date \par\vspace{4mm}{\scriptsize\textbf{AI tools used.} Claude (Anthropic) assisted with coding, verification and presentation materials.}}
 
 \begin{document}
 
 \maketitle
 
-\input{sections/01_martin.tex}
-\input{sections/02_member2.tex}
-\input{sections/03_member3.tex}
-
-% ---- Group conclusion (fill in at the end) ----
-\section{Conclusion}
-\begin{frame}{TODO: one-sentence takeaway of the whole presentation}
-  TODO
-\end{frame}
+\input{sections/01_intro.tex}
+\input{sections/02_tasks1_4.tex}
+\input{sections/03_tasks5_7_martin.tex}
+\input{sections/04_tasks8_10.tex}
+\input{sections/05_conclusion.tex}
 
 \appendix
 \section{Backup}
-\input{sections/01_martin_backup.tex}
-\input{sections/02_member2_backup.tex}
-\input{sections/03_member3_backup.tex}
+\input{sections/01_intro_backup.tex}
+\input{sections/02_tasks1_4_backup.tex}
+\input{sections/03_tasks5_7_martin_backup.tex}
+\input{sections/04_tasks8_10_backup.tex}
 
 \end{document}
