@@ -1,60 +1,39 @@
+% 3B group presentation: Stock returns over the FOMC cycle
+% Each member edits only their own file in sections/ (avoids merge conflicts).
+% Order: Martin first, then the other members. Build: cd slides && latexmk -pdf main.tex
 \documentclass[aspectratio=169,10pt]{beamer}
 \usetheme{metropolis}
-\input{preamble.tex}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}
-% figures written by code/3B_tasks1_7.R
-\graphicspath{{../code/}{../code/out_5_7/figures/}}
+\input{preamble.tex}
+\graphicspath{{../code/out_5_7/figures/}{../code/}}
+\newcommand{\fig}[2][0.92\linewidth]{\begin{center}\includegraphics[width=#1]{#2}\end{center}}
 
 \title{Stock Returns over the FOMC Cycle}
-\subtitle{Assignment 3B -- Cieslak, Morse \& Vissing-Jorgensen (2019)}
-\author{Group members}
-\institute{Portfolio Management -- Applications, WU Vienna, WS 2026/27}
-\date{\today}
+\subtitle{Assignment 3B -- Cieslak, Morse \& Vissing-Jorgensen (2019, \emph{Journal of Finance})}
+\author{Martin Capka, [Member 2], [Member 3]}
+\institute{Portfolio Management -- Applications, WU Vienna, Winter term 2026/27}
+\date{December 2026 \par\vspace{4mm}{\scriptsize\textbf{AI tools used.} Claude (Anthropic) assisted with coding, verification and presentation materials.}}
 
 \begin{document}
 
 \maketitle
 
-% Structure: question -> why it matters -> data & method -> result -> replication -> caveats -> takeaway
-% One message per slide: headline = full-sentence takeaway, body = one chart or table.
+\input{sections/01_martin.tex}
+\input{sections/02_member2.tex}
+\input{sections/03_member3.tex}
 
-\section{Question}
-\begin{frame}{TODO: headline that states the question}
-  \begin{itemize}
-    \item TODO
-  \end{itemize}
-\end{frame}
-
-\section{Data and method}
-\begin{frame}{TODO: data and FOMC cycle time}
-  \begin{itemize}
-    \item TODO
-  \end{itemize}
-\end{frame}
-
-\section{Results}
-\begin{frame}{TODO: the even-week premium in our replication}
-  \begin{center}
-    \includegraphics[width=0.85\linewidth]{task4_cycle_plot_1994-2016.png}
-  \end{center}
-\end{frame}
-
-\begin{frame}{TODO: extreme days (Task 5)}
-  \begin{center}
-    \includegraphics[width=0.9\linewidth]{task5_extreme_days.png}
-  \end{center}
-\end{frame}
-
-\section{Takeaway}
-\begin{frame}{TODO: one-sentence takeaway}
-  \begin{itemize}
-    \item TODO
-  \end{itemize}
+% ---- Group conclusion (fill in at the end) ----
+\section{Conclusion}
+\begin{frame}{TODO: one-sentence takeaway of the whole presentation}
+  TODO
 \end{frame}
 
 \appendix
-\begin{frame}{Backup}
-  TODO
-\end{frame}
+\section{Backup}
+\input{sections/01_martin_backup.tex}
+\input{sections/02_member2_backup.tex}
+\input{sections/03_member3_backup.tex}
 
 \end{document}

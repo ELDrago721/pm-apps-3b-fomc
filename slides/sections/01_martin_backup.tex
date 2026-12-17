@@ -1,0 +1,52 @@
+% Backup slides for Martin's section
+
+\begin{frame}{Backup: extreme days with symmetric trimming (also drop the 10 most extreme odd-week days)}
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{w/o 10 even + 10 odd} & \multicolumn{3}{c}{Even minus odd (one dummy $E_t$)} & \\ \cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Sample & $b_0$ & $b_{246}$ & All & w/o even top 10 & w/o both & \# positive \\
+\midrule
+1994-2016 & 0.123 (2.96) & 0.113 (3.65) & 0.120 & 0.124 & 0.117 & 4 \\
+1994-2026 & 0.062 (1.72) & 0.075 (2.88) & 0.074 & 0.074 & 0.070 & 5 \\
+1994-2003 & 0.154 (2.60) & 0.118 (2.56) & 0.129 & 0.124 & 0.130 & 6 \\
+2004-2016 & 0.094 (1.66) & 0.101 (2.57) & 0.113 & 0.112 & 0.099 & 5 \\
+2017-2026 & -0.058 (-0.93) & 0.012 (0.28) & -0.034 & -0.018 & -0.011 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{\# positive: how many of the 10 dropped even-week days had $r_t > 0$.}
+\end{frame}
+
+\begin{frame}{Backup: yields, full regression with week-0 and week-2,4,6 dummies}
+\begin{center}\scriptsize
+\begin{tabular}{llrrrrrr}
+\toprule
+Sample &  & $b_0$ ($t$) & $t_{cl}$ & $b_{246}$ ($t$) & $t_{cl}$ & Even bp/yr & Odd bp/yr \\
+\midrule
+1994-2016 & 2y & 0.002 (0.01) & 0.01 & -0.133 (-0.84) & -0.84 & -11.6 & -1.3 \\
+1994-2016 & 10y & -0.362 (-1.56) & -1.61 & -0.203 (-1.20) & -1.25 & -22.7 & 8.4 \\
+1994-2026 & 2y & -0.137 (-0.75) & -0.82 & -0.128 (-0.99) & -1.00 & -7.4 & 9.2 \\
+1994-2026 & 10y & -0.367 (-1.91) & -2.00 & -0.196 (-1.44) & -1.51 & -16.6 & 14.9 \\
+1994-2003 & 2y & 0.208 (0.61) & 0.59 & -0.051 (-0.18) & -0.18 & -8.8 & -15.0 \\
+1994-2003 & 10y & -0.167 (-0.49) & -0.48 & -0.202 (-0.75) & -0.75 & -19.3 & 3.4 \\
+2004-2016 & 2y & -0.157 (-0.59) & -0.75 & -0.198 (-1.08) & -1.16 & -13.8 & 9.1 \\
+2004-2016 & 10y & -0.512 (-1.63) & -1.76 & -0.205 (-0.95) & -1.03 & -25.4 & 12.2 \\
+2017-2026 & 2y & -0.466 (-1.33) & -1.43 & -0.119 (-0.52) & -0.56 & 2.5 & 34.0 \\
+2017-2026 & 10y & -0.381 (-1.12) & -1.21 & -0.181 (-0.80) & -0.86 & -2.3 & 30.4 \\
+2009-2016 & 2y & -0.345 (-1.64) & -1.87 & -0.223 (-1.46) & -1.70 & -14.0 & 19.3 \\
+2009-2016 & 10y & -0.796 (-1.94) & -2.13 & -0.290 (-1.08) & -1.22 & -27.4 & 29.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+  \src{Daily change in bp. $t_{cl}$: clustered by five-day period (as in Task 4).}
+\end{frame}
+
+\begin{frame}{Backup: average five-day yield change over the FOMC cycle}
+  \fig{task6_yields_cycle.png}
+\end{frame}
+
+\begin{frame}{Backup: Board meetings by week in FOMC cycle time}
+  \fig{task7_board_weeks.png}
+  \src{Shares of meetings by week. Even-week share of all Board meetings: 50\% (2004--2016) vs.\ 69\% (2017--09/2026), driven by meetings on the FOMC day (week 0).}
+\end{frame}
